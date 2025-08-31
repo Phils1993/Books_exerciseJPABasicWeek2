@@ -2,16 +2,20 @@ package app.entities;
 
 
 import app.ISBN.ISBNValidator;
+import app.annotation.VeryImportant;
+import app.daos.BookDAO;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+
+@VeryImportant
 @Entity
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
 @ToString
-@Table(name = "books")
 public class Book {
 
     @Id
@@ -27,7 +31,7 @@ public class Book {
     @Column(nullable = false)
     private String isbn;
 
-    @Column(nullable = false,  unique = true)
+    @Column(nullable = false, unique = true)
     private int publishedYear;
 
 
