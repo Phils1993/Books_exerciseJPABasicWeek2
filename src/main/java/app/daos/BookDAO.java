@@ -86,7 +86,7 @@ public class BookDAO {
             TypedQuery<Double> query = em.createQuery(
                     "SELECT AVG(b.publishedYear) FROM Book b WHERE b.author = :author", Double.class
             );
-            query.setParameter("author", author);
+            query.setParameter("author", author.toLowerCase());
             Double avg = query.getSingleResult();
             return avg != null ? avg : 0.0; // handle case with no books for this author
         } catch (Exception ex) {
@@ -98,7 +98,7 @@ public class BookDAO {
         try (EntityManager em = emf.createEntityManager()) {
             TypedQuery<Long> query = em.createQuery("select count (b) FROM Book b WHERE b.author = :author "
                     , Long.class);
-            query.setParameter("author", author);
+            query.setParameter("author", author.toLowerCase());
             Long count = query.getSingleResult();
             return count != null ? count : 0L;
         } catch (Exception ex) {

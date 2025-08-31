@@ -20,17 +20,17 @@ public class Main {
         System.out.println("All Books:");
         allBooks.forEach(System.out::println);
 
-        // average year publised
-        double aveYear = bookDAO.averagePublishedYear();
-        System.out.println("Average publication year (all books):" + aveYear);
+        // Average publication year of all books
+        double avgYear = bookDAO.averagePublishedYear();
+        System.out.println("\nAverage publication year (all books): " + avgYear);
 
-        // average pub year for books by Orwell
-        long aveOrwell = bookDAO.countBooksByAuthor("George Orwell");
-        System.out.println("Average publication year for George Orwell:" + aveOrwell);
+        // Average publication year of books by George Orwell
+        double avgOrwell = bookDAO.averagePublishedYearByAuthor("George Orwell");
+        System.out.println("Average publication year (George Orwell): " + avgOrwell);
 
         // count books by author
-        long countRowling = bookDAO.countBooksByAuthor("J.k Rowling");
-        System.out.println("Sum of books by: J.k Rowling:" + countRowling);
+        long countRowling = bookDAO.countBooksByAuthor("J.K. Rowling");
+        System.out.println("Sum of books by: J.K. Rowling: " + countRowling);
 
         // Oldest book(s)
         List<String> oldestBooks = bookDAO.findOldestBookTitles();
@@ -45,6 +45,13 @@ public class Main {
         // Sum of publication years
         int sumYears = bookDAO.sumPublishedYears();
         System.out.println("Sum of publication years: " + sumYears);
+
+        // Update a book
+        updateBook(7, "Datamatiker EK udd.");
+
+        deleteBook(10);
+
+        listAllBooks();
 
         emf.close();
     }
@@ -71,6 +78,42 @@ public class Main {
         }
 
         System.out.println("All books inserted successfully!");
+    }
+
+    public static void updateBook(int id, String newTitle) {
+        BookDAO bookDAO = new BookDAO(emf);
+        Book book = bookDAO.readBook(id);
+        if (book != null) {
+            book.setTitle(newTitle);
+            bookDAO.updateBook(book);
+            System.out.println("Updated book: " + book);
+        } else {
+            System.out.println("Book with ID " + id + " not found for update.");
+        }
+    }
+
+    public Book readBook(int id) {
+        BookDAO bookDAO = new BookDAO(emf);
+        Book book = bookDAO.readBook(id);
+        if (book != null) {
+            System.out.println("Read book: " + book);
+        } else {
+            System.out.println("Book with ID " + id + " not found.");
+        }
+        return book;
+    }
+
+    // DELETE a book
+    public static void deleteBook(int id) {
+        BookDAO bookDAO = new BookDAO(emf);
+        boolean deleted = bookDAO.deleteBook(id);
+        System.out.println("Deleted book with ID " + id + ": " + deleted);
+    }
+
+    // LIST all books
+    public static void listAllBooks() {
+        BookDAO bookDAO = new BookDAO(emf);
+        bookDAO.readAllBooks().forEach(System.out::println);
     }
 
 }
