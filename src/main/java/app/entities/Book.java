@@ -28,7 +28,6 @@ public class Book {
     @Column(nullable = false)
     private String author;
 
-    @Column(nullable = false)
     private String isbn;
 
     @Column(nullable = false, unique = true)

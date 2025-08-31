@@ -1,0 +1,60 @@
+ 1. Why do we need a no-arg constructor in an entity class?
+JPA requires a public or protected no-argument constructor because:
+The JPA provider (Hibernate, EclipseLink) uses reflection to create instances of your entity.
+It needs a way to instantiate the object before setting fields via setters or reflection.
+💡 You can still have additional constructors with arguments, but the no-arg constructor is mandatory.
+
+2. Investigate where in the code we can:
+Specify the database dialect?
+- In the HibernateConfig class
+Define JDBC connection properties?
+- in the config.properties file
+Add annotated classes?
+- i have made a interface called VeryImportant
+
+3. What is the purpose of @GeneratedValue? What are the different primary key generation strategies in JPA?
+Tells JPA to automatically generate the primary key for an entity.
+
+Usually paired with @Id.
+
+3.2
+Strategy	Description
+AUTO	JPA selects the generation strategy based on the database.
+IDENTITY	Uses database auto-increment (like SERIAL in PostgreSQL).
+SEQUENCE	Uses a database sequence object (common in Oracle, PostgreSQL).
+TABLE	Uses a separate table to generate IDs (less common, portable).
+
+5. What is try-with-resources, and how can we use it in JPA?
+Try-with-resources is a Java construct that automatically closes resources implementing AutoCloseable.
+
+In JPA, EntityManager implements AutoCloseable, so you can safely do:
+
+6. Difference between persist() and merge() in JPA
+| Method      | Purpose                                    | Key points                                                                         |
+| ----------- | ------------------------------------------ | ---------------------------------------------------------------------------------- |
+| `persist()` | Insert a **new entity** into the database. | Only works with new/transient entities. Throws exception if entity already exists. |
+| `merge()`   | Update or attach a **detached entity**.    | Returns a managed instance; can be used for both insert and update in some cases.  |
+
+
+7. Difference between TypedQuery and Query
+TypedQuery<Book>
+Returns a specific type, e.g., Book.
+Safer: no need for casting.
+Query
+Returns Object or List<Object>.
+Requires casting if you know the type.
+💡 Prefer TypedQuery when possible.
+
+8. Difference between getSingleResult() and getResultList()
+| Method              | Returns         | Behavior                                                                         |
+| ------------------- | --------------- | -------------------------------------------------------------------------------- |
+| `getSingleResult()` | A single entity | Throws `NoResultException` if none, `NonUniqueResultException` if more than one. |
+| `getResultList()`   | `List<Entity>`  | Returns empty list if no results.                                                |
+
+8. Different states of an entity in JPA
+| State                    | Description                                                                  |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| **Transient**            | New object, not associated with `EntityManager`, not in DB.                  |
+| **Managed (Persistent)** | Associated with `EntityManager`, tracked for changes, will be flushed to DB. |
+| **Detached**             | Was once managed, now detached (EM closed or entity removed from context).   |
+| **Removed**              | Scheduled for deletion (after `remove()`) but not yet deleted until commit.  |

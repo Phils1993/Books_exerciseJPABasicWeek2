@@ -51,8 +51,23 @@ public class ISBNValidator {
 
         return checksum == (isbn.charAt(12) - '0');
     }
+    public static String generateValidISBN13(String first12Digits) {
+        if (first12Digits.length() != 12 || !first12Digits.matches("\\d{12}")) {
+            throw new IllegalArgumentException("Must provide exactly 12 digits");
+        }
+
+        int sum = 0;
+        for (int i = 0; i < 12; i++) {
+            int digit = first12Digits.charAt(i) - '0';
+            sum += (i % 2 == 0) ? digit : digit * 3;
+        }
+
+        int checksum = (10 - (sum % 10)) % 10;
+        return first12Digits + checksum;
+    }
 
     public static void main(String[] args) {
+        System.out.println(generateValidISBN13("978014118506")); //9780141185063 (valid!)
         System.out.println(isValidISBN("0-306-40615-2")); // true (valid ISBN-10)
         System.out.println(isValidISBN("978-3-16-148410-0")); // true (valid ISBN-13)
         System.out.println(isValidISBN("123456789X")); // true (valid ISBN-10)
